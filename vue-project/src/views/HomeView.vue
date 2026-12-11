@@ -1,13 +1,22 @@
 <script setup>
 import GameCard from '../components/GameCard.vue'
-import data from '../data.json'
+import { useGamesStore } from '../stores/games'
+
+const store = useGamesStore()
 </script>
 
 <template>
   <h1>Your library</h1>
+  <p v-if="store.countList('library') === 0">Your library is empty. Add games from the store.</p>
   <div class="grid">
-    <template v-for="game in data.games" :key="game.id">
-      <GameCard v-if="game.list === 'library'" :game="game" />
+    <template v-for="game in store.games" :key="game.id">
+      <GameCard
+        v-if="game.list === 'library'"
+        :game="game"
+        :info="game.hours + ' h played, ' + game.status.toLowerCase()"
+        removable
+        @remove="store.moveGame(game.id, 'store')"
+      />
     </template>
   </div>
 </template>

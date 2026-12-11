@@ -1,7 +1,17 @@
 <script setup>
+import BaseButton from './BaseButton.vue'
+import StarRating from './StarRating.vue'
+import TagList from './TagList.vue'
+
 defineProps({
-  game: { type: Object, required: true }
+  game: { type: Object, required: true },
+  info: { type: String, required: true },
+  actionLabel: { type: String, default: '' },
+  actionDisabled: { type: Boolean, default: false },
+  removable: { type: Boolean, default: false }
 })
+
+defineEmits(['action', 'remove'])
 </script>
 
 <template>
@@ -9,8 +19,16 @@ defineProps({
     <img :src="'/images/' + game.image" :alt="game.name">
     <div class="card-body">
       <h2>{{ game.name }}</h2>
-      <p class="rating">★ {{ game.rating }}</p>
+      <StarRating :rating="game.rating" />
       <p>{{ game.description }}</p>
+      <TagList :tags="game.tags" />
+      <p class="info">{{ info }}</p>
+      <div class="actions">
+        <BaseButton v-if="actionLabel" :disabled="actionDisabled" @click="$emit('action')">
+          {{ actionLabel }}
+        </BaseButton>
+        <BaseButton v-if="removable" secondary @click="$emit('remove')">Remove</BaseButton>
+      </div>
     </div>
   </article>
 </template>
