@@ -1,0 +1,156 @@
+:root {
+  color-scheme: dark;
+  --bg: #000;
+  --panel: #141416;
+  --text: #f2f2f2;
+  --muted: #a0a0a8;
+  --red: #e5233d;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: system-ui, sans-serif;
+  line-height: 1.5;
+}
+
+h1, h2, nav, strong {
+  font-family: 'Chakra Petch', system-ui, sans-serif;
+}
+
+nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 24px;
+  padding: 16px 24px;
+  border-bottom: 2px solid var(--red);
+}
+
+nav a {
+  color: var(--muted);
+  text-decoration: none;
+}
+
+nav a:hover, nav a.router-link-active {
+  color: var(--text);
+}
+
+main {
+  max-width: 1100px;
+  margin: auto;
+  padding: 24px;
+}
+
+h1 {
+  font-size: 2.2rem;
+  margin-bottom: 24px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 20px;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  background: var(--panel);
+}
+
+.card img {
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  object-fit: cover;
+  background: #2a0a10;
+}
+
+.card-body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 8px;
+  padding: 14px;
+}
+
+.rating {
+  color: var(--red);
+  font-weight: bold;
+}
+
+.tags, .actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.tag {
+  border: 1px solid #444;
+  padding: 0 8px;
+  font-size: 0.8rem;
+}
+
+.info {
+  margin-top: auto;
+  color: var(--muted);
+}
+
+button {
+  background: var(--red);
+  color: #fff;
+  border: 1px solid var(--red);
+  padding: 8px 14px;
+  cursor: pointer;
+}
+
+button.secondary {
+  background: transparent;
+}
+
+button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 16px;
+  margin-bottom: 32px;
+}
+
+.stat {
+  background: var(--panel);
+  padding: 16px;
+}
+
+.stat strong {
+  display: block;
+  font-size: 2rem;
+  color: var(--red);
+}
+
+.bar-row {
+  margin-top: 12px;
+}
+
+.bar {
+  height: 10px;
+  background: var(--red);
+}
+
+.search {
+  width: 100%;
+  max-width: 320px;
+  margin-bottom: 20px;
+  padding: 8px 12px;
+  background: var(--panel);
+  color: var(--text);
+  border: 1px solid #444;
+}

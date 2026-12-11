@@ -1,0 +1,10 @@
+{
+  "games": [
+    { "name": "Hades", "slug": "hades", "image": "elden-ring.jpg", "id": 1, "description": "Fight your way out of the underworld.", "rating": 9.3, "price": 24.99, "tags": ["Roguelike", "Action"], "list": "library", "hours": 46, "status": "Playing" },
+    { "name": "Hollow Knight", "slug": "hollow-knight", "image": "elden-ring.jpg", "id": 2, "description": "Explore a ruined kingdom of insects.", "rating": 9.0, "price": 14.99, "tags": ["Metroidvania", "Indie"], "list": "library", "hours": 38, "status": "Completed" },
+    { "name": "The Witcher 3", "slug": "the-witcher-3", "image": "elden-ring.jpg", "id": 3, "description": "Hunt monsters in a huge open world.", "rating": 9.5, "price": 29.99, "tags": ["RPG", "Open world"], "list": "library", "hours": 112, "status": "Completed" },
+    { "name": "Stardew Valley", "slug": "stardew-valley", "image": "elden-ring.jpg", "id": 4, "description": "Build the farm of your dreams.", "rating": 8.9, "price": 13.99, "tags": ["Farming", "Relaxing"], "list": "wishlist", "hours": 0, "status": "Not started" },
+    { "name": "Celeste", "slug": "celeste", "image": "elden-ring.jpg", "id": 5, "description": "Climb a mountain, one jump at a time.", "rating": 9.0, "price": 19.99, "tags": ["Platformer", "Indie"], "list": "store", "hours": 0, "status": "Not started" },
+    { "name": "Elden Ring", "slug": "elden-ring", "image": "elden-ring.jpg", "id": 6, "description": "A vast and punishing fantasy adventure.", "rating": 9.4, "price": 59.99, "tags": ["RPG", "Souls-like"], "list": "store", "hours": 0, "status": "Not started" }
+  ]
+}
