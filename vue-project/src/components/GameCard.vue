@@ -17,7 +17,7 @@ defineEmits(['action', 'remove'])
 
 <template>
   <article class="card">
-    <img :src="'/images/' + game.image" :alt="game.name">
+    <img :src="'images/' + game.image" :alt="game.name">
     <div class="card-body">
       <h2>
         <RouterLink :to="'/game/' + game.slug">{{ game.name }}</RouterLink>

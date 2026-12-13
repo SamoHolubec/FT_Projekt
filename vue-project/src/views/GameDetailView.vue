@@ -20,7 +20,7 @@ const listNames = {
 <template>
   <p v-if="!game">This game does not exist.</p>
   <article v-else class="detail">
-    <img :src="'/images/' + game.image" :alt="game.name">
+    <img :src="'images/' + game.image" :alt="game.name">
     <div class="detail-info">
       <h1>{{ game.name }}</h1>
       <StarRating :rating="game.rating" />
