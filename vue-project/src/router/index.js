@@ -1,5 +1,4 @@
 import { createRouter, createWebHistory } from 'vue-router'
-import HomeView from '../views/HomeView.vue'
 
 const router = createRouter({
   history: createWebHistory(import.meta.env.BASE_URL),
@@ -7,7 +6,7 @@ const router = createRouter({
     {
       path: '/',
       name: 'home',
-      component: HomeView
+      component: () => import('../views/HomeView.vue')
     },
     {
       path: '/store',
@@ -23,7 +22,12 @@ const router = createRouter({
       path: '/statistics',
       name: 'statistics',
       component: () => import('../views/StatisticsView.vue')
-    }
+    },
+    {
+      path: '/game/:slug',
+      name: 'game',
+      component: () => import('../views/GameDetailView.vue')
+    },
   ]
 })
 export default router

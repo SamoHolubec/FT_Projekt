@@ -2,6 +2,7 @@
 import BaseButton from './BaseButton.vue'
 import StarRating from './StarRating.vue'
 import TagList from './TagList.vue'
+import { RouterLink } from 'vue-router'
 
 defineProps({
   game: { type: Object, required: true },
@@ -18,7 +19,9 @@ defineEmits(['action', 'remove'])
   <article class="card">
     <img :src="'/images/' + game.image" :alt="game.name">
     <div class="card-body">
-      <h2>{{ game.name }}</h2>
+      <h2>
+        <RouterLink :to="'/game/' + game.slug">{{ game.name }}</RouterLink>
+      </h2>
       <StarRating :rating="game.rating" />
       <p>{{ game.description }}</p>
       <TagList :tags="game.tags" />
@@ -32,3 +35,14 @@ defineEmits(['action', 'remove'])
     </div>
   </article>
 </template>
+
+<style scoped>
+h2 a {
+  color: inherit;
+  text-decoration: none;
+}
+
+h2 a:hover {
+  color: var(--red);
+}
+</style>

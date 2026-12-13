@@ -13,6 +13,15 @@ export const useGamesStore = defineStore('games', () => {
     }
   }
 
+  function getGameBySlug(slug) {
+  for (const game of games.value) {
+    if (game.slug === slug) {
+      return game
+    }
+  }
+  return null
+}
+
   function countList(list) {
     let count = 0
     for (const game of games.value) {
@@ -27,5 +36,5 @@ export const useGamesStore = defineStore('games', () => {
     return game.name.toLowerCase().includes(search.toLowerCase())
   }
 
-  return { games, moveGame, countList, matches }
+  return { games, moveGame, countList, matches, getGameBySlug }
 })
